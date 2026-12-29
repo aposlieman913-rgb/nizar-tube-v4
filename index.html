@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>نزار تيوب — NazarTube Music</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-brand">
+      <img src="./icon-192.png" alt="شعار نزار تيوب" class="brand-avatar" />
+      <span class="yt-badge" aria-hidden="true">▶</span>
+      <div class="brand-titles">
+        <strong>نزار تيوب</strong>
+        <small>NazarTube Music</small>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" id="openSearchBtn" class="icon-btn" aria-label="بحث">🔍</button>
+      <button type="button" id="notifyBtn" class="icon-btn" aria-label="إشعارات">🔔</button>
+      <label for="fileInput" class="mp3-pill">+ MP3</label>
+      <input type="file" id="fileInput" accept="audio/mpeg,audio/mp3,audio/*,.mp3,.m4a,.wav,.ogg" multiple hidden />
+    </div>
+  </header>
+
+  <div id="searchBarWrap" class="search-drawer hidden">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="ابحث في الإنترنت أو في ملفاتك..."
+      autocomplete="off"
+    />
+    <button type="button" id="closeSearchBtn" class="close-search">✕</button>
+  </div>
+
+  <nav class="chips-bar" id="chipsBar">
+    <button type="button" class="chip active" data-filter="all">الكل</button>
+    <button type="button" class="chip" data-filter="music">موسيقى</button>
+    <button type="button" class="chip" data-filter="podcast">بودكاست</button>
+    <button type="button" class="chip" data-filter="live">مباشر</button>
+    <button type="button" class="chip" data-filter="releases">أحدث الإصدارات</button>
+    <button type="button" class="chip" data-filter="mood">مزاج</button>
+    <button type="button" class="chip" data-filter="playlists">قوائم تشغيل</button>
+  </nav>
+
+  <main class="feed" id="feedContainer"></main>
+
+  <section class="mini-player" id="miniPlayer">
+    <div class="mini-progress-track">
+      <input type="range" id="seekBar" min="0" max="100" step="0.1" value="0" />
+    </div>
+    <div class="mini-player-inner">
+      <div class="mini-meta">
+        <img id="playerCover" src="./icon-192.png" alt="" />
+        <div class="mini-texts">
+          <div id="nowPlayingTitle">اختر مقطعاً للتشغيل</div>
+          <div id="nowPlayingArtist">نزار تيوب ميوزك</div>
+        </div>
+      </div>
+      <div class="mini-controls">
+        <button type="button" id="shuffleBtn" class="mini-btn" title="خلط">🔀</button>
+        <button type="button" id="togglePlayBtn" class="mini-btn primary" title="تشغيل/إيقاف">▶</button>
+        <button type="button" id="nextBtn" class="mini-btn" title="التالي">⏭</button>
+        <button type="button" id="repeatBtn" class="mini-btn" title="تكرار">🔁</button>
+        <button type="button" id="timerBtn" class="mini-btn" title="مؤقت الإيقاف">⏱</button>
+      </div>
+    </div>
+    <audio id="audioPlayer" preload="metadata"></audio>
+  </section>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" data-nav="home">
+      <span>🏠</span>
+      <small>الرئيسية</small>
+    </button>
+    <button type="button" class="nav-item" data-nav="explore">
+      <span>🧭</span>
+      <small>استكشاف</small>
+    </button>
+    <button type="button" class="nav-item" data-nav="shorts">
+      <span>⚡</span>
+      <small>Shorts</small>
+    </button>
+    <button type="button" class="nav-item center-brand" data-nav="online">
+      <span class="center-ring">▶</span>
+      <small>نزار تيوب</small>
+    </button>
+    <button type="button" class="nav-item" data-nav="library">
+      <span>📚</span>
+      <small>المكتبة</small>
+    </button>
+    <button type="button" class="nav-item" data-nav="profile">
+      <span>👤</span>
+      <small>أنت</small>
+    </button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>

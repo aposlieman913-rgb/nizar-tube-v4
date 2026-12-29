@@ -1,0 +1,27 @@
+{
+  "name": "نزار تيوب",
+  "short_name": "نزار تيوب",
+  "description": "مشغل صوتيات وقوائم تشغيل محلية",
+  "start_url": "/nizar-tube/",
+  "scope": "/nizar-tube/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030303",
+  "theme_color": "#030303",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/nizar-tube/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/nizar-tube/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
